@@ -1,0 +1,31 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="split">
+  <div>
+    <label class="label" for="input">JSON ورودی</label>
+    <textarea id="input" class="textarea mono" dir="ltr" rows="16" spellcheck="false" placeholder='{"name":"WebVault","tools":11}'></textarea>
+  </div>
+  <div>
+    <label class="label" for="output">خروجی</label>
+    <textarea id="output" class="textarea mono" dir="ltr" rows="16" readonly spellcheck="false"></textarea>
+  </div>
+</div>
+<div class="status" id="status" data-state="idle">منتظر ورودی…</div>
+<div class="toolbar toolbar--wrap">
+  <button class="btn" type="button" id="format">زیباسازی</button>
+  <button class="btn btn--ghost" type="button" id="minify">فشرده‌سازی</button>
+  <button class="btn btn--ghost" type="button" id="validate">اعتبارسنجی</button>
+  <label class="select-inline">تورفتگی
+    <select id="indent" class="select">
+      <option value="2" selected>۲ فاصله</option>
+      <option value="4">۴ فاصله</option>
+      <option value="tab">Tab</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" id="sortKeys"> مرتب‌سازی کلیدها</label>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="useOutput">انتقال خروجی به ورودی</button>
+  <button class="btn btn--ghost" type="button" id="clear"><svg viewBox="0 0 24 24">{{ ICONS.trash|safe }}</svg>پاک‌کردن</button>
+  <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی</button>
+</div>
+{% endblock %}

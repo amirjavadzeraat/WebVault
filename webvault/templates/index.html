@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body_attrs %} data-page="home"{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__in">
+    <span class="pill"><span class="dot"></span> ۱۱ ابزار رایگان و کاربردی</span>
+    <h1>گاوصندوق ابزارهای <span class="accent">کاربردی</span> شما</h1>
+    <p class="lead">از شمارش کلمات تا ساخت QR Code؛ هر چه برای کار روزانه لازم دارید، یک‌جا و بدون دردسر.</p>
+
+    <form class="search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS.search|safe }}</svg>
+      <input id="searchInput" type="search" placeholder="جست‌وجوی ابزار… (مثلاً json، درصد، qr)" autocomplete="off" aria-label="جست‌وجوی ابزار">
+      <kbd>/</kbd>
+    </form>
+  </div>
+</section>
+
+<section class="container section" id="tools">
+  <div class="filters" role="tablist" aria-label="دسته‌بندی ابزارها">
+    <button class="chip is-active" type="button" data-cat="all" role="tab" aria-selected="true">همه <span class="chip__n">{{ tools|length }}</span></button>
+    {% for c in CATEGORIES %}
+    <button class="chip" type="button" data-cat="{{ c.id }}" role="tab" aria-selected="false">{{ c.title }}
+      <span class="chip__n">{{ tools|selectattr('category','equalto',c.id)|list|length }}</span></button>
+    {% endfor %}
+  </div>
+
+  <div class="grid" id="grid">
+    {% for t in tools %}
+    <a class="card" href="{{ url_for('tool', slug=t.slug) }}" data-cat="{{ t.category }}"
+       data-search="{{ t.title }} {{ t.desc }} {{ t.keywords }} {{ CATEGORY_TITLES[t.category] }}">
+      <span class="card__icon cat-{{ t.category }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS[t.icon]|safe }}</svg></span>
+      <span class="card__body">
+        <span class="card__cat cat-{{ t.category }}">{{ CATEGORY_TITLES[t.category] }}</span>
+        <h2 class="card__title">{{ t.title }}</h2>
+        <p class="card__desc">{{ t.desc }}</p>
+      </span>
+      <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24">{{ ICONS.arrow|safe }}</svg></span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS.search|safe }}</svg>
+    <p>ابزاری با این عبارت پیدا نشد.</p>
+    <button class="btn btn--ghost" type="button" id="resetFilters">پاک‌کردن جست‌وجو</button>
+  </div>
+</section>
+
+<section class="container section about" id="about">
+  <div class="about__grid">
+    <div><h3>کاربردی</h3><p>ابزارهایی برای کارهای روزمره‌ی متن، برنامه‌نویسی، محاسبات و تبدیل؛ همه در یک‌جا.</p></div>
+    <div><h3>سریع</h3><p>بدون ثبت‌نام و بدون انتظار. نتیجه همزمان با تایپ نمایش داده می‌شود.</p></div>
+    <div><h3>همه‌جا</h3><p>طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ؛ با حالت تیره و روشن.</p></div>
+  </div>
+</section>
+{% endblock %}

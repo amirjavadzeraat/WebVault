@@ -1,0 +1,25 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="seg" role="tablist" id="mode">
+  <button type="button" class="seg__btn is-active" data-mode="encode" role="tab">رمزگذاری (Encode)</button>
+  <button type="button" class="seg__btn" data-mode="decode" role="tab">رمزگشایی (Decode)</button>
+</div>
+<div class="split">
+  <div>
+    <label class="label" for="input" id="inLabel">متن اصلی</label>
+    <textarea id="input" class="textarea mono" rows="9" spellcheck="false" placeholder="سلام دنیا 👋"></textarea>
+  </div>
+  <div>
+    <label class="label" for="output">خروجی</label>
+    <textarea id="output" class="textarea mono" rows="9" readonly spellcheck="false"></textarea>
+  </div>
+</div>
+<div class="status" id="status" data-state="idle">منتظر ورودی…</div>
+<div class="toolbar toolbar--wrap">
+  <label class="check"><input type="checkbox" id="urlSafe"> نسخه‌ی URL-safe (‎- و _‎ بدون =)</label>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="swap"><svg viewBox="0 0 24 24">{{ ICONS.swap|safe }}</svg>جابه‌جایی</button>
+  <button class="btn btn--ghost" type="button" id="clear"><svg viewBox="0 0 24 24">{{ ICONS.trash|safe }}</svg>پاک‌کردن</button>
+  <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی</button>
+</div>
+{% endblock %}

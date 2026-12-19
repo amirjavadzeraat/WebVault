@@ -1,0 +1,23 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<label class="label" for="input">متن انگلیسی</label>
+<textarea id="input" class="textarea" dir="ltr" rows="6" placeholder="Type or paste your text here…"></textarea>
+<div class="btn-grid" id="modes">
+  <button class="btn btn--ghost" type="button" data-mode="upper">UPPERCASE</button>
+  <button class="btn btn--ghost" type="button" data-mode="lower">lowercase</button>
+  <button class="btn btn--ghost" type="button" data-mode="title">Title Case</button>
+  <button class="btn btn--ghost" type="button" data-mode="sentence">Sentence case</button>
+  <button class="btn btn--ghost" type="button" data-mode="toggle">tOGGLE cASE</button>
+  <button class="btn btn--ghost" type="button" data-mode="camel">camelCase</button>
+  <button class="btn btn--ghost" type="button" data-mode="pascal">PascalCase</button>
+  <button class="btn btn--ghost" type="button" data-mode="snake">snake_case</button>
+  <button class="btn btn--ghost" type="button" data-mode="kebab">kebab-case</button>
+  <button class="btn btn--ghost" type="button" data-mode="constant">CONSTANT_CASE</button>
+</div>
+<div class="toolbar">
+  <span class="hint">با کلیک روی هر حالت، متن همان‌جا تبدیل می‌شود.</span>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="undo">بازگردانی</button>
+  <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی</button>
+</div>
+{% endblock %}

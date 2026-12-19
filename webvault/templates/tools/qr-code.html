@@ -1,0 +1,45 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="qr-layout">
+  <div class="qr-form">
+    <label class="label" for="input">متن یا لینک</label>
+    <textarea id="input" class="textarea" dir="auto" rows="4" placeholder="https://example.com">https://example.com</textarea>
+    <div class="controls controls--grid">
+      <label class="field">سطح تصحیح خطا
+        <select id="ecc" class="select">
+          <option value="L">L — کم (۷٪)</option>
+          <option value="M" selected>M — متوسط (۱۵٪)</option>
+          <option value="Q">Q — بالا (۲۵٪)</option>
+          <option value="H">H — خیلی بالا (۳۰٪)</option>
+        </select>
+      </label>
+      <label class="field">اندازه
+        <select id="size" class="select">
+          <option value="256">۲۵۶ پیکسل</option>
+          <option value="512" selected>۵۱۲ پیکسل</option>
+          <option value="768">۷۶۸ پیکسل</option>
+          <option value="1024">۱۰۲۴ پیکسل</option>
+        </select>
+      </label>
+      <label class="field">حاشیه (ماژول)
+        <input id="margin" class="input" type="number" min="0" max="12" value="4" inputmode="numeric">
+      </label>
+      <label class="field">رنگ QR
+        <input id="fg" class="color" type="color" value="#000000">
+      </label>
+      <label class="field">رنگ پس‌زمینه
+        <input id="bg" class="color" type="color" value="#ffffff">
+      </label>
+    </div>
+    <div class="status" id="status" data-state="idle">—</div>
+  </div>
+  <div class="qr-preview">
+    <div class="qr-frame"><canvas id="canvas" width="512" height="512" aria-label="پیش‌نمایش QR Code"></canvas></div>
+    <div class="toolbar toolbar--wrap toolbar--center">
+      <button class="btn" type="button" id="dlPng"><svg viewBox="0 0 24 24">{{ ICONS.download|safe }}</svg>دانلود PNG</button>
+      <button class="btn btn--ghost" type="button" id="dlSvg"><svg viewBox="0 0 24 24">{{ ICONS.download|safe }}</svg>دانلود SVG</button>
+      <button class="btn btn--ghost" type="button" id="copyImg"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی تصویر</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

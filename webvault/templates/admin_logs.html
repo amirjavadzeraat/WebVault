@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}لاگ‌ها | WebVault{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <header class="tool-head"><div><h1>لاگ‌های سرور</h1><p>{{ total }} رویداد ثبت شده — نمایش ۳۰۰ مورد آخر</p></div></header>
+  <div class="filters" style="justify-content:flex-start">
+    <a class="chip {{ '' if tool_filter else 'is-active' }}" href="?token={{ token }}">همه</a>
+    {% for s in stats %}<a class="chip {{ 'is-active' if tool_filter == s.tool else '' }}" href="?token={{ token }}&tool={{ s.tool }}">{{ titles.get(s.tool, s.tool) }} <span class="chip__n">{{ s.n }}</span></a>{% endfor %}
+  </div>
+  <div class="table-wrap"><table class="table" dir="ltr" style="font-size:13px">
+    <thead><tr><th>#</th><th>time (UTC)</th><th>kind</th><th>tool</th><th>action</th><th>in</th><th>out</th><th>preview</th><th>ip</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.ts }}</td><td>{{ r.kind }}</td><td>{{ r.tool or '' }}</td><td>{{ r.action or '' }}</td><td>{{ r.input_len if r.input_len is not none else '' }}</td><td>{{ r.output_len if r.output_len is not none else '' }}</td><td style="max-width:260px;overflow-wrap:anywhere">{{ r.preview or '' }}</td><td>{{ r.ip }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

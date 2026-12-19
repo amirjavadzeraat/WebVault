@@ -1,0 +1,61 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="calc-grid">
+  <article class="calc" data-calc="of">
+    <h3>درصدِ یک عدد</h3>
+    <p class="calc__q">
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۲۰"> ٪ از
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۵۰۰"> چند است؟
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+
+  <article class="calc" data-calc="is">
+    <h3>چند درصد است؟</h3>
+    <p class="calc__q">
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۵۰"> چند درصدِ
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۲۰۰"> است؟
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+
+  <article class="calc" data-calc="change">
+    <h3>درصد تغییر</h3>
+    <p class="calc__q">
+      از <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۸۰">
+      به <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۱۰۰">
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+
+  <article class="calc" data-calc="add">
+    <h3>افزودن یا کسر درصد</h3>
+    <p class="calc__q">
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۱۰۰۰"> را
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۱۵"> ٪
+      <select class="select select--sm" data-in="op"><option value="+">افزایش</option><option value="-">کاهش</option></select>
+      بده
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+
+  <article class="calc" data-calc="ratio">
+    <h3>نسبت درصدی (تناسب)</h3>
+    <p class="calc__q">
+      اگر <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۲۵"> معادل
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۱۰۰"> باشد، آنگاه
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="c" placeholder="۴۰"> معادل؟
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+
+  <article class="calc" data-calc="whole">
+    <h3>پیدا کردن عدد اصلی</h3>
+    <p class="calc__q">
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="a" placeholder="۳۰"> برابر
+      <input class="input input--sm" type="text" inputmode="decimal" data-in="b" placeholder="۱۵"> ٪ عدد است؛ عدد کل؟
+    </p>
+    <div class="calc__out" data-out>—</div>
+  </article>
+</div>
+{% endblock %}

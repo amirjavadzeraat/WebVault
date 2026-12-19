@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }} | WebVault{% endblock %}
+{% block description %}{{ tool.desc }}{% endblock %}
+{% block body_attrs %} data-page="tool" data-tool="{{ tool.slug }}"{% endblock %}
+{% block content %}
+<div class="container tool-page">
+  <nav class="crumbs" aria-label="مسیر">
+    <a href="{{ url_for('index') }}">ابزارها</a><span>/</span><span>{{ CATEGORY_TITLES[tool.category] }}</span>
+  </nav>
+
+  <header class="tool-head">
+    <span class="card__icon card__icon--lg cat-{{ tool.category }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS[tool.icon]|safe }}</svg></span>
+    <div>
+      <h1>{{ tool.title }}</h1>
+      <p>{{ tool.desc }}</p>
+    </div>
+  </header>
+
+  <section class="panel" id="tool-root">
+    {% block tool %}{% endblock %}
+  </section>
+
+  <section class="related">
+    <h2>ابزارهای مرتبط</h2>
+    <div class="grid grid--sm">
+      {% for t in related %}
+      <a class="card card--sm" href="{{ url_for('tool', slug=t.slug) }}">
+        <span class="card__icon cat-{{ t.category }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS[t.icon]|safe }}</svg></span>
+        <span class="card__body"><h3 class="card__title">{{ t.title }}</h3></span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if tool.slug == 'qr-code' %}<script src="{{ url_for('static', filename='js/qr.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='js/tools.js') }}"></script>
+{% endblock %}

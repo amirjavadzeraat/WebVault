@@ -1,0 +1,25 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="split">
+  <div>
+    <label class="label" for="input">متن ورودی (هر مورد در یک خط)</label>
+    <textarea id="input" class="textarea" rows="12" placeholder="سیب&#10;موز&#10;سیب&#10;پرتقال"></textarea>
+  </div>
+  <div>
+    <label class="label" for="output">خروجی</label>
+    <textarea id="output" class="textarea" rows="12" readonly></textarea>
+  </div>
+</div>
+<div class="options">
+  <label class="check"><input type="checkbox" id="optCase"> نادیده‌گرفتن تفاوت حروف بزرگ و کوچک</label>
+  <label class="check"><input type="checkbox" id="optTrim" checked> حذف فاصله‌های ابتدا و انتهای خط</label>
+  <label class="check"><input type="checkbox" id="optEmpty" checked> حذف خطوط خالی</label>
+  <label class="check"><input type="checkbox" id="optSort"> مرتب‌سازی الفبایی</label>
+</div>
+<div class="toolbar">
+  <span class="hint" id="info">—</span>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="clear"><svg viewBox="0 0 24 24">{{ ICONS.trash|safe }}</svg>پاک‌کردن</button>
+  <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی خروجی</button>
+</div>
+{% endblock %}

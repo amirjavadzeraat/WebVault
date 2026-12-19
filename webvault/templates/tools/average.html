@@ -1,0 +1,29 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<label class="label" for="input">اعداد را با فاصله، ویرگول، «؛» یا خط جدید جدا کنید</label>
+<textarea id="input" class="textarea mono" rows="5" placeholder="۱۸  ۱۵.۵  ۲۰  ۱۲  ۱۷"></textarea>
+<div class="status" id="status" data-state="idle">منتظر ورودی…</div>
+<div class="stats stats--lg" id="stats">
+  <div class="stat stat--hero"><b data-s="mean">—</b><span>میانگین</span></div>
+  <div class="stat"><b data-s="count">—</b><span>تعداد</span></div>
+  <div class="stat"><b data-s="sum">—</b><span>جمع</span></div>
+  <div class="stat"><b data-s="median">—</b><span>میانه</span></div>
+  <div class="stat"><b data-s="mode">—</b><span>مد (پرتکرار)</span></div>
+  <div class="stat"><b data-s="min">—</b><span>کمینه</span></div>
+  <div class="stat"><b data-s="max">—</b><span>بیشینه</span></div>
+  <div class="stat"><b data-s="range">—</b><span>دامنه</span></div>
+  <div class="stat"><b data-s="stdev">—</b><span>انحراف معیار (جامعه)</span></div>
+  <div class="stat"><b data-s="sstdev">—</b><span>انحراف معیار (نمونه)</span></div>
+</div>
+<div class="toolbar">
+  <label class="select-inline">رقم اعشار
+    <select id="digits" class="select">
+      <option value="auto" selected>خودکار</option><option value="0">۰</option><option value="1">۱</option>
+      <option value="2">۲</option><option value="3">۳</option><option value="4">۴</option>
+    </select>
+  </label>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="clear"><svg viewBox="0 0 24 24">{{ ICONS.trash|safe }}</svg>پاک‌کردن</button>
+  <button class="btn" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی میانگین</button>
+</div>
+{% endblock %}

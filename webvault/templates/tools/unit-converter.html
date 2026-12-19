@@ -1,0 +1,27 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="seg" role="tablist" id="kind">
+  <button type="button" class="seg__btn is-active" data-kind="length" role="tab">طول</button>
+  <button type="button" class="seg__btn" data-kind="weight" role="tab">وزن</button>
+</div>
+<div class="convert-row">
+  <label class="field">مقدار
+    <input id="value" class="input input--lg" type="text" inputmode="decimal" value="1" dir="ltr">
+  </label>
+  <label class="field">از
+    <select id="from" class="select select--lg"></select>
+  </label>
+  <button class="icon-btn icon-btn--bordered" type="button" id="swap" aria-label="جابه‌جایی واحدها"><svg viewBox="0 0 24 24">{{ ICONS.swap|safe }}</svg></button>
+  <label class="field">به
+    <select id="to" class="select select--lg"></select>
+  </label>
+</div>
+<div class="result-box">
+  <div class="result-box__label">نتیجه</div>
+  <div class="result-box__value" id="result" dir="ltr">—</div>
+  <div class="result-box__sub" id="formula" dir="ltr"></div>
+  <button class="btn btn--ghost" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی نتیجه</button>
+</div>
+<h3 class="subhead">همه‌ی تبدیل‌ها</h3>
+<div class="table-wrap"><table class="table" id="table"><tbody></tbody></table></div>
+{% endblock %}

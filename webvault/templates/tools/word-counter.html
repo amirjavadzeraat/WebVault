@@ -1,0 +1,18 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="stats" id="stats">
+  <div class="stat"><b data-s="words">0</b><span>کلمه</span></div>
+  <div class="stat"><b data-s="chars">0</b><span>حرف (با فاصله)</span></div>
+  <div class="stat"><b data-s="charsNoSpace">0</b><span>حرف (بدون فاصله)</span></div>
+  <div class="stat"><b data-s="sentences">0</b><span>جمله</span></div>
+  <div class="stat"><b data-s="paragraphs">0</b><span>پاراگراف</span></div>
+  <div class="stat"><b data-s="lines">0</b><span>خط</span></div>
+</div>
+<label class="label" for="input">متن خود را اینجا بنویسید یا جای‌گذاری کنید</label>
+<textarea id="input" class="textarea" rows="10" placeholder="متن..."></textarea>
+<div class="toolbar">
+  <span class="hint" id="readTime">زمان مطالعه: —</span>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="clear"><svg viewBox="0 0 24 24">{{ ICONS.trash|safe }}</svg>پاک‌کردن</button>
+</div>
+{% endblock %}

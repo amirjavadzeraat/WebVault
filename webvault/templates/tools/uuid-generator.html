@@ -1,0 +1,23 @@
+{% extends "tool_base.html" %}
+{% block tool %}
+<div class="controls">
+  <label class="field">نسخه
+    <select id="version" class="select">
+      <option value="4" selected>v4 (تصادفی)</option>
+      <option value="7">v7 (زمان‌مبنا و مرتب)</option>
+    </select>
+  </label>
+  <label class="field">تعداد
+    <input id="count" class="input" type="number" min="1" max="500" value="5" inputmode="numeric">
+  </label>
+  <label class="check"><input type="checkbox" id="upper"> حروف بزرگ</label>
+  <label class="check"><input type="checkbox" id="nodash"> بدون خط‌تیره</label>
+  <label class="check"><input type="checkbox" id="braces"> داخل { }</label>
+</div>
+<div class="toolbar">
+  <button class="btn" type="button" id="generate"><svg viewBox="0 0 24 24">{{ ICONS.refresh|safe }}</svg>تولید جدید</button>
+  <span class="spacer"></span>
+  <button class="btn btn--ghost" type="button" id="copy"><svg viewBox="0 0 24 24">{{ ICONS.copy|safe }}</svg>کپی همه</button>
+</div>
+<ul class="uuid-list" id="list" dir="ltr"></ul>
+{% endblock %}
